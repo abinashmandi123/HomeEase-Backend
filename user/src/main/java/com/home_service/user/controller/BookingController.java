@@ -16,7 +16,6 @@ import com.home_service.user.model.Booking;
 import com.home_service.user.model.BookingRequest;
 import com.home_service.user.service.BookingService;
 
-@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/booking")
 public class BookingController {

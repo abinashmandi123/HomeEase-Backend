@@ -33,7 +33,7 @@ public class Booking {
 	@JoinColumn(name="service_provider_id")
 	private ServiceProvider serviceProvider;
 	
-	private String BookingType;
+	private String bookingType;
 	
 	private LocalDateTime bookingDate;
 	

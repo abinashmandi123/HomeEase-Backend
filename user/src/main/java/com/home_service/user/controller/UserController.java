@@ -16,7 +16,6 @@ import com.home_service.user.model.ServiceProvider;
 import com.home_service.user.model.User;
 import com.home_service.user.service.UserService;
 
-@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/user")
 public class UserController {

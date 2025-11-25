@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.home_service.user.model.ServiceProvider;
 import com.home_service.user.service.ServiceProviderService;
 
-@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/serviceprovider")
 public class ServiceProviderController {
