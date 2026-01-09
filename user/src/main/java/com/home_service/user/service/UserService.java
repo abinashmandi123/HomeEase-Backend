@@ -4,9 +4,13 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 import com.home_service.user.model.LoginRequest;
+import com.home_service.user.model.MyUserDetails;
 import com.home_service.user.model.Role;
 import com.home_service.user.model.ServiceProvider;
 import com.home_service.user.model.User;
@@ -18,18 +22,25 @@ public class UserService {
 	@Autowired
 	UserRepository userRepository;
 	
+	@Autowired 
+	AuthenticationManager authenticationManager;
+	
 	public User save(User user) {
 		
 		return userRepository.save(user);
 	}
 
 	public User login(LoginRequest request) {
-		String email=request.getEmail();
-		String password=request.getPassword();
 		
-		User user=userRepository.findByEmail(email);
+		Authentication auth = authenticationManager.authenticate(
+		        new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
+		    );
 		
-		return user;
+		MyUserDetails userDetails = (MyUserDetails) auth.getPrincipal();
+		
+		
+		return userDetails.getUserEntity();
+		
 		
 	}
 
@@ -40,7 +51,7 @@ public class UserService {
 
 	public List<User> findOnlyUser() {
 		// TODO Auto-generated method stub
-		return userRepository.findByRole(Role.USER);
+		return userRepository.findByRoles(Role.USER);
 		
 //		return users.stream().filter(user->user.getRole()==Role.USER).collect(Collectors.toList());
 	}

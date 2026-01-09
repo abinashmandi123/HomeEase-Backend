@@ -13,6 +13,7 @@ public class BookingRequest {
 
 	private Long userId;
 	private Long providerId;
+	private String providerName;
 	private String BookingType;
 	private String notes;
 	

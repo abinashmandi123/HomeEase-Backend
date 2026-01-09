@@ -48,4 +48,9 @@ public class BookingService {
 		// TODO Auto-generated method stub
 		return bookingRepository.findAll();
 	}
+
+	public List<Booking> getUserBookings(Long userId) {
+		// TODO Auto-generated method stub
+		return bookingRepository.findByUserId(userId);
+	}
 }
