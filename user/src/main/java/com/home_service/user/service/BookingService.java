@@ -5,9 +5,11 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import com.home_service.user.model.Booking;
+import com.home_service.user.model.BookingDTO;
 import com.home_service.user.model.BookingStatus;
 import com.home_service.user.model.ServiceProvider;
 import com.home_service.user.model.User;
@@ -27,6 +29,20 @@ public class BookingService {
 	
 	@Autowired
 	ServiceProviderRepository providerRepository;
+	
+	public BookingDTO toDTO(Booking booking) {
+        return new BookingDTO(
+            booking.getId(),
+            booking.getUser().getId(),
+            booking.getUser().getName(),
+            booking.getServiceProvider().getId(),
+            booking.getServiceProvider().getUser().getName(),
+            booking.getBookingType(),
+            booking.getBookingDate(),
+            booking.getStatus(),
+            booking.getNotes()
+        );
+    }
 
 	public Booking createBooking(Long userId, Long providerId,String bookingType, String notes) {
 		User user=userRepository.findById(userId).orElseThrow(()->new RuntimeException("User not found"));
@@ -49,8 +65,11 @@ public class BookingService {
 		return bookingRepository.findAll();
 	}
 
-	public List<Booking> getUserBookings(Long userId) {
+	@Cacheable(value="userBookings",key="#userId",unless="#result==null")
+	public List<BookingDTO> getUserBookings(Long userId) {
 		// TODO Auto-generated method stub
-		return bookingRepository.findByUserId(userId);
+		return bookingRepository.findByUserId(userId).stream()
+				.map(this::toDTO)
+				.toList();
 	}
 }

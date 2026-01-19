@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.home_service.user.model.Booking;
+import com.home_service.user.model.BookingDTO;
 import com.home_service.user.model.BookingRequest;
 import com.home_service.user.model.MyUserDetails;
 import com.home_service.user.model.User;
@@ -44,7 +45,7 @@ public class BookingController {
 	}
 	
 	@GetMapping("/user")
-	public List<Booking> getUserBookings(Authentication authentication){
+	public List<BookingDTO> getUserBookings(Authentication authentication){
 		MyUserDetails userDetails =
 	            (MyUserDetails) authentication.getPrincipal();
 		Long userId = userDetails.getUserEntity().getId();
